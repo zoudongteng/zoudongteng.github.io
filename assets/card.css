@@ -1,0 +1,116 @@
+/* 人物名片式专属样式 */
+body { background: #EDF1F6; }
+
+.demo-strip {
+  background: var(--blue-deep); color: #C8D8EA; font-size: 12.5px; text-align: center; padding: 9px 24px;
+}
+.demo-strip strong { color: #FFB27A; }
+
+.card-layout {
+  max-width: 1320px; margin: 0 auto; padding: 22px 22px 40px;
+  display: grid; grid-template-columns: 372px 1fr; gap: 22px; align-items: start;
+}
+
+/* 左侧固定名片 */
+.profile-rail {
+  position: sticky; top: 22px; max-height: calc(100vh - 44px); overflow-y: auto;
+  scrollbar-width: thin;
+  background: linear-gradient(165deg, var(--blue-deep) 0%, var(--blue) 62%, #2B507F 100%);
+  border-radius: 20px; overflow-x: hidden; color: #fff; box-shadow: var(--shadow-md);
+}
+.rail-accent { height: 4px; background: linear-gradient(90deg, var(--orange), #F6A876); }
+.rail-top { padding: 28px 28px 6px; text-align: center; position: relative; }
+.rail-top::before {
+  content: ""; position: absolute; left: 50%; top: 24px; transform: translateX(-50%);
+  width: 218px; height: 218px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 0 0 24px rgba(255,255,255,.025);
+}
+.rail-photo {
+  position: relative; width: 196px; height: 245px; margin: 0 auto 18px;
+  border-radius: 14px; overflow: hidden; object-fit: cover; object-position: center 20%;
+  border: 3px solid rgba(255,255,255,.85); box-shadow: 0 14px 30px rgba(0,0,0,.28);
+}
+.rail-kicker { font-size: 11px; letter-spacing: 2px; color: #FFC79B; font-weight: 700; }
+.rail-name { font-size: 32px; font-weight: 700; letter-spacing: 2px; margin: 6px 0 2px; }
+.rail-name span { color: #FFB27A; font-size: 20px; letter-spacing: 0; }
+.rail-title { color: #CFE0F2; font-size: 13.5px; }
+.rail-tags { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.rail-tags span { font-size: 11px; padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,.28); color: #E4EEF8; }
+.rail-quote {
+  margin: 22px 22px 0; padding: 15px 16px; border-radius: 10px;
+  background: rgba(255,255,255,.08); border-left: 3px solid var(--orange);
+  font-size: 12.5px; line-height: 1.85; color: #DCE7F3;
+}
+.rail-actions { padding: 20px 22px 24px; display: grid; gap: 10px; }
+.rail-actions .btn { width: 100%; }
+.rail-actions .btn-primary { background: var(--orange); }
+.rail-phone { font-size: 12px; color: #A9C0DA; text-align: center; margin-top: 2px; }
+.rail-phone strong { color: #fff; letter-spacing: .5px; }
+.rail-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 22px 22px; }
+.rail-nav a { font-size: 11.5px; padding: 5px 9px; border: 1px solid rgba(255,255,255,.22); border-radius: 6px; color: #CFE0F2; }
+.rail-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* 右侧内容流 */
+.flow { display: grid; gap: 20px; }
+.flow-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+  padding: 38px 40px; box-shadow: var(--shadow-sm);
+}
+.flow-card .sec-head { margin-bottom: 30px; }
+.flow-intro { background: linear-gradient(160deg, #FFFFFF 0%, #FDF8F3 100%); border-color: var(--orange-line); }
+.flow-intro h2 { font-size: 30px; color: var(--blue); line-height: 1.4; margin-bottom: 14px; }
+.flow-intro .lead { color: var(--ink-2); font-size: 15px; line-height: 2; max-width: 720px; }
+.flow-intro .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.flow-intro .facts div { background: var(--white); border: 1px solid var(--orange-line); border-radius: 11px; padding: 14px 16px; }
+.flow-intro .facts .k { font-size: 11.5px; color: var(--ink-3); }
+.flow-intro .facts .v { font-size: 14px; color: var(--blue); font-weight: 700; margin-top: 2px; }
+.flow-quote { margin-top: 22px; padding: 18px 22px; background: var(--blue-soft); border-left: 3px solid var(--blue); border-radius: 10px; color: var(--blue); font-size: 14px; line-height: 1.95; }
+.flow-quote cite { display: block; margin-top: 6px; font-size: 12px; color: var(--orange-deep); font-style: normal; font-weight: 700; }
+
+/* 名片版卡片网格调整为两列（右侧空间较窄） */
+.card-grid { grid-template-columns: repeat(2, 1fr); }
+.field-card { padding: 24px 22px; }
+.matter-grid { grid-template-columns: repeat(2, 1fr); }
+.contact-wrap { grid-template-columns: 1fr; gap: 22px; }
+.form-card { box-shadow: none; border: 1px solid var(--orange-line); }
+
+.flow-end {
+  text-align: center; padding: 26px; color: var(--ink-3); font-size: 12.5px;
+}
+.flow-end a { color: var(--orange-deep); font-weight: 700; }
+
+@media (max-width: 1180px) {
+  .card-layout { grid-template-columns: 320px 1fr; padding: 16px; gap: 16px; }
+  .flow-card { padding: 30px 26px; }
+  .rail-top { padding: 22px 20px 4px; }
+  .rail-photo { width: 170px; height: 212px; }
+}
+@media (max-width: 900px) {
+  .card-layout { grid-template-columns: 1fr; padding: 14px; }
+  .profile-rail { position: relative; top: auto; border-radius: 16px; }
+  .rail-top { display: grid; grid-template-columns: 130px 1fr; grid-template-areas: "photo info" "photo tags"; align-items: center; text-align: left; gap: 0 18px; padding: 20px; }
+  .rail-top::before { display: none; }
+  .rail-photo { grid-area: photo; width: 130px; height: 162px; margin: 0; }
+  .rail-text { grid-area: info; }
+  .rail-tags { grid-area: tags; justify-content: flex-start; margin-top: 10px; }
+  .rail-name { font-size: 27px; }
+  .rail-quote { margin: 0 20px 14px; }
+  .rail-actions { grid-template-columns: 1fr 1fr; padding: 0 20px 16px; }
+  .rail-nav { padding: 0 20px 18px; }
+}
+@media (max-width: 720px) {
+  .demo-strip { font-size: 11.5px; padding: 8px 12px; }
+  .rail-top { grid-template-columns: 104px 1fr; gap: 0 14px; }
+  .rail-photo { width: 104px; height: 130px; }
+  .rail-name { font-size: 23px; }
+  .rail-name span { font-size: 16px; }
+  .rail-kicker { font-size: 9.5px; letter-spacing: 1px; }
+  .rail-title { font-size: 12px; }
+  .rail-tags span { font-size: 10px; padding: 3px 7px; }
+  .rail-actions { grid-template-columns: 1fr; }
+  .flow-card { padding: 24px 18px; border-radius: 14px; }
+  .flow-intro h2 { font-size: 24px; }
+  .flow-intro .facts { grid-template-columns: 1fr; gap: 8px; }
+  .card-grid, .matter-grid { grid-template-columns: 1fr; }
+  .sec-title { font-size: 24px; }
+}
